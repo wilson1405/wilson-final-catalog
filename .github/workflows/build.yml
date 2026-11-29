@@ -41,6 +41,11 @@ jobs:
           echo "=== PRODUCT MODELS ==="
           grep -RniE 'TM-8500|WES-850B|VSL-2200|آب مرکبات|مرکبات' source --include='*.dart' || true
 
+      - name: Show main.dart
+        run: |
+          echo "=== MAIN DART SOURCE ==="
+          cat "$PROJECT_DIR/lib/main.dart"
+
       - name: Prepare official app icon
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
