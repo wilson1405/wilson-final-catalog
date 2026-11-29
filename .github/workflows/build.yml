@@ -39,17 +39,14 @@ jobs:
         run: |
           mkdir -p assets/icon
           cp "$GITHUB_WORKSPACE/wilson_app_icon.png" assets/icon/wilson_app_icon.png
-          cat >> pubspec.yaml <<'EOF'
-
-          dev_dependencies:
-            flutter_launcher_icons: ^0.14.4
-
+          cat > flutter_launcher_icons.yaml <<'EOF'
           flutter_launcher_icons:
             android: true
             ios: false
             image_path: assets/icon/wilson_app_icon.png
             min_sdk_android: 21
           EOF
+          flutter pub add --dev flutter_launcher_icons:^0.14.4
 
       - name: Install dependencies
         working-directory: ${{ env.PROJECT_DIR }}
@@ -57,7 +54,7 @@ jobs:
 
       - name: Generate official launcher icon
         working-directory: ${{ env.PROJECT_DIR }}
-        run: dart run flutter_launcher_icons
+        run: dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
 
       - name: Build release APK
         working-directory: ${{ env.PROJECT_DIR }}
