@@ -30,23 +30,40 @@ jobs:
         run: |
           mkdir source
           unzip -q WILSON_Flutter_Source_FINAL.zip -d source
-          find source -maxdepth 3 -name pubspec.yaml
-
-      - name: Locate Flutter project
-        run: |
           PROJECT=$(find source -name pubspec.yaml -printf '%h\n' | head -n 1)
           test -n "$PROJECT"
           echo "PROJECT_DIR=$PROJECT" >> $GITHUB_ENV
 
-      - name: Install dependencies
-        run: flutter pub get
+      - name: Prepare official app icon
         working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          mkdir -p assets/icon
+          cp "$GITHUB_WORKSPACE/wilson_app_icon.png" assets/icon/wilson_app_icon.png
+          cat >> pubspec.yaml <<'EOF'
+
+          dev_dependencies:
+            flutter_launcher_icons: ^0.14.4
+
+          flutter_launcher_icons:
+            android: true
+            ios: false
+            image_path: assets/icon/wilson_app_icon.png
+            min_sdk_android: 21
+          EOF
+
+      - name: Install dependencies
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: flutter pub get
+
+      - name: Generate official launcher icon
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: dart run flutter_launcher_icons
 
       - name: Build release APK
-        run: flutter build apk --release
         working-directory: ${{ env.PROJECT_DIR }}
+        run: flutter build apk --release
 
-      - name: Upload APK
+      - name: Upload final APK
         uses: actions/upload-artifact@v4
         with:
           name: WILSON-FINAL-APK
