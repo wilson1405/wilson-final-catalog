@@ -52,6 +52,15 @@ jobs:
         working-directory: ${{ env.PROJECT_DIR }}
         run: flutter pub get
 
+        
+      - name: Create Android platform files if missing
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          if [ ! -f android/app/src/main/AndroidManifest.xml ]; then
+            flutter create --platforms=android .
+          fi
+
+
       - name: Generate official launcher icon
         working-directory: ${{ env.PROJECT_DIR }}
         run: dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
