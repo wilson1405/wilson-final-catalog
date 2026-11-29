@@ -34,6 +34,13 @@ jobs:
           test -n "$PROJECT"
           echo "PROJECT_DIR=$PROJECT" >> $GITHUB_ENV
 
+      - name: Inspect WILSON products
+        run: |
+          echo "=== PROJECT FILES ==="
+          find source -type f | head -200
+          echo "=== PRODUCT MODELS ==="
+          grep -RniE 'TM-8500|WES-850B|VSL-2200|آب مرکبات|مرکبات' source --include='*.dart' || true
+
       - name: Prepare official app icon
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
